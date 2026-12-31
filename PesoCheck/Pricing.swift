@@ -4,10 +4,17 @@ import Foundation
 
 enum Metal: String, CaseIterable, Codable, Identifiable {
     case gold = "XAU"
+    case silver = "XAG"
     case platinum = "XPT"
 
     var id: String { rawValue }
-    var name: String { self == .gold ? "Gold" : "Platinum" }
+    var name: String {
+        switch self {
+        case .gold: return "Gold"
+        case .silver: return "Silver"
+        case .platinum: return "Platinum"
+        }
+    }
 
     var purities: [Purity] {
         switch self {
@@ -18,6 +25,14 @@ enum Metal: String, CaseIterable, Codable, Identifiable {
                 Purity(label: "18K · 750", fineness: 0.750),
                 Purity(label: "14K · 585", fineness: 0.585),
                 Purity(label: "10K · 417", fineness: 0.417),
+            ]
+        case .silver:
+            return [
+                Purity(label: "999", fineness: 0.999),
+                Purity(label: "950", fineness: 0.950),
+                Purity(label: "925", fineness: 0.925),
+                Purity(label: "900", fineness: 0.900),
+                Purity(label: "800", fineness: 0.800),
             ]
         case .platinum:
             return [
@@ -30,7 +45,13 @@ enum Metal: String, CaseIterable, Codable, Identifiable {
     }
 
     /// The usual jewelry stamp for each metal.
-    var defaultPurity: Purity { self == .gold ? purities[2] : purities[1] }
+    var defaultPurity: Purity {
+        switch self {
+        case .gold: return purities[2]      // 18K
+        case .silver: return purities[2]    // 925 sterling
+        case .platinum: return purities[1]  // 950
+        }
+    }
 }
 
 struct Purity: Hashable, Identifiable {

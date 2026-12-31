@@ -23,6 +23,10 @@ check(near(oz?.premium, 0.20, 1e-9), "20% premium")
 check(Pricing.appraise(usdPerOunce: 3000, copPerUSD: 4000, fineness: 0.75, grams: 0, askingCOP: 1) == nil, "zero weight")
 check(Pricing.appraise(usdPerOunce: 3000, copPerUSD: 4000, fineness: 0.75, grams: 1, askingCOP: nil)?.premium == nil, "no price, no premium")
 
+check(Metal.allCases.map(\.defaultPurity.fineness) == [0.75, 0.925, 0.95], "default stamps")
+let silver = Pricing.appraise(usdPerOunce: Pricing.gramsPerTroyOunce, copPerUSD: 4000, fineness: 0.925, grams: 8.9, askingCOP: nil)
+check(near(silver?.metalValueCOP, 32_930), "8.9 g of 925 silver")
+
 check(Pricing.pickCOPRate(live: 3420, daily: 3417)?.isLive == true, "live rate used")
 check(Pricing.pickCOPRate(live: 5000, daily: 3417)?.rate == 3417, "bad live rate rejected")
 check(Pricing.pickCOPRate(live: nil, daily: 3417)?.rate == 3417 && Pricing.pickCOPRate(live: nil, daily: nil) == nil, "fallbacks")

@@ -3,7 +3,7 @@
 iPhone app (iOS 17+) for buying in Colombia.
 
 - **Pesos:** type an amount in COP, see it in USD at the current rate.
-- **Metals:** pick gold or platinum, the stamp, the weight and the seller's price. It shows what the metal is worth and how far above or below that the price is.
+- **Metals:** pick gold, silver or platinum, the stamp, the weight and the seller's price. It shows what the metal is worth and how far above or below that the price is.
 
 Prices refresh on open and every minute. The last prices are saved for when you have no signal.
 
@@ -16,7 +16,7 @@ Every push to `main` builds an unsigned `PesoCheck.ipa` and puts it under **Rele
 | Price | Source |
 |---|---|
 | USD/COP | Coinbase. Falls back to ExchangeRate-API's daily rate if Coinbase is down or more than 5% off it |
-| Gold, platinum | gold-api.com spot price in USD per troy ounce |
+| Gold, silver, platinum | gold-api.com spot price in USD per troy ounce |
 
 `metal value = spot / 31.1034768 × purity × grams × COP rate`
 

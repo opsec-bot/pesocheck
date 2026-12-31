@@ -42,6 +42,7 @@ final class RateStore: ObservableObject {
         async let live = Self.fetch(CoinbaseResponse.self, "https://api.coinbase.com/v2/exchange-rates?currency=USD")
         async let daily = Self.fetch(DailyFXResponse.self, "https://open.er-api.com/v6/latest/USD")
         async let gold = Self.fetch(MetalResponse.self, "https://api.gold-api.com/price/XAU")
+        async let silver = Self.fetch(MetalResponse.self, "https://api.gold-api.com/price/XAG")
         async let platinum = Self.fetch(MetalResponse.self, "https://api.gold-api.com/price/XPT")
 
         var misses: [String] = []
@@ -54,7 +55,7 @@ final class RateStore: ObservableObject {
             misses.append("peso rate")
         }
 
-        for (metal, response) in [(Metal.gold, await gold), (Metal.platinum, await platinum)] {
+        for (metal, response) in [(Metal.gold, await gold), (Metal.silver, await silver), (Metal.platinum, await platinum)] {
             if let r = response, r.symbol == metal.rawValue, r.price > 0 {
                 metals[metal.rawValue] = Quote(value: r.price, date: r.date ?? Date(), source: "gold-api.com")
             } else {
