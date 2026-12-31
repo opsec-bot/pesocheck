@@ -93,6 +93,10 @@ enum Pricing {
         copPerUSD > 0 ? cop / copPerUSD : 0
     }
 
+    static func cop(fromUSD usd: Double, copPerUSD: Double) -> Double {
+        usd * copPerUSD
+    }
+
     static func appraise(usdPerOunce: Double, copPerUSD: Double, fineness: Double,
                          grams: Double, askingCOP: Double?) -> Appraisal? {
         guard usdPerOunce > 0, copPerUSD > 0, fineness > 0, grams > 0 else { return nil }
@@ -134,6 +138,28 @@ enum Pricing {
         for (i, c) in digits.enumerated() {
             if i > 0, (digits.count - i) % 3 == 0 { out.append(".") }
             out.append(c)
+        }
+        return out
+    }
+
+    /// Keeps a typed dollar amount to digits, one decimal dot and two cents digits.
+    static func cleanDollars(_ text: String) -> String {
+        var out = ""
+        var cents: Int?
+        for c in text {
+            if c == "." || c == "," {
+                guard cents == nil else { continue }
+                cents = 0
+                out.append(out.isEmpty ? "0." : ".")
+            } else if ("0"..."9").contains(c) {
+                if let n = cents {
+                    guard n < 2 else { continue }
+                    cents = n + 1
+                } else if out.count >= 9 {
+                    continue
+                }
+                out.append(c)
+            }
         }
         return out
     }

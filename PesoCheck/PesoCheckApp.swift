@@ -44,6 +44,25 @@ struct PesoField: View {
     }
 }
 
+struct DollarField: View {
+    let title: String
+    @Binding var text: String
+
+    var body: some View {
+        HStack {
+            Text("$").foregroundStyle(.secondary)
+            TextField(title, text: $text)
+                .keyboardType(.decimalPad)
+                .onChange(of: text) { _, new in
+                    let clean = Pricing.cleanDollars(new)
+                    if clean != new { text = clean }
+                }
+            Text("USD").foregroundStyle(.secondary)
+        }
+        .font(.title2.monospacedDigit())
+    }
+}
+
 struct RefreshProblem: View {
     @EnvironmentObject var store: RateStore
 

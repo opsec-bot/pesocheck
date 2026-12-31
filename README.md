@@ -2,7 +2,7 @@
 
 iPhone app (iOS 17+) for buying in Colombia.
 
-- **Pesos:** type an amount in COP, see it in USD at the current rate.
+- **Pesos:** convert COP to USD or USD to COP at the current rate.
 - **Metals:** pick gold, silver or platinum, the stamp, the weight and the seller's price. It shows what the metal is worth and how far above or below that the price is.
 
 Prices refresh on open and every minute. The last prices are saved for when you have no signal.

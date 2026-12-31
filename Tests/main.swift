@@ -9,6 +9,9 @@ func check(_ ok: Bool, _ name: String) {
 func near(_ a: Double?, _ b: Double, _ tolerance: Double = 0.01) -> Bool { a.map { abs($0 - b) <= tolerance } ?? false }
 
 check(near(Pricing.usd(fromCOP: 341_700, copPerUSD: 3417), 100), "COP to USD")
+check(near(Pricing.cop(fromUSD: 20.5, copPerUSD: 3400), 69_700), "USD to COP")
+check(["20", "20,5", "20.555", "1.2.3", ".5", "abc", "20."].map(Pricing.cleanDollars) == ["20", "20.5", "20.55", "1.23", "0.5", "", "20."], "dollar typing")
+check(Double("20.") == 20, "unfinished decimal still converts")
 check(Pricing.usd(fromCOP: 1, copPerUSD: 0) == 0, "zero rate is safe")
 check(Pricing.parsePesos("1.250.000") == 1_250_000 && Pricing.parsePesos("1,250,000") == 1_250_000, "peso separators")
 check(Pricing.parsePesos("") == nil, "empty pesos")
